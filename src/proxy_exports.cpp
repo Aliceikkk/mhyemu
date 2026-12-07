@@ -1,0 +1,17 @@
+// Proxy exports: forward version.dll's exports to the real (renamed) DLL.
+// MSVC creates cross-DLL forwarders via /EXPORT:name=module.name.
+#pragma comment(linker, "/EXPORT:GetFileVersionInfoA=version_orig.GetFileVersionInfoA")
+#pragma comment(linker, "/EXPORT:GetFileVersionInfoByHandle=version_orig.GetFileVersionInfoByHandle")
+#pragma comment(linker, "/EXPORT:GetFileVersionInfoExA=version_orig.GetFileVersionInfoExA")
+#pragma comment(linker, "/EXPORT:GetFileVersionInfoExW=version_orig.GetFileVersionInfoExW")
+#pragma comment(linker, "/EXPORT:GetFileVersionInfoSizeA=version_orig.GetFileVersionInfoSizeA")
+#pragma comment(linker, "/EXPORT:GetFileVersionInfoSizeExA=version_orig.GetFileVersionInfoSizeExA")
+#pragma comment(linker, "/EXPORT:GetFileVersionInfoSizeExW=version_orig.GetFileVersionInfoSizeExW")
+#pragma comment(linker, "/EXPORT:GetFileVersionInfoSizeW=version_orig.GetFileVersionInfoSizeW")
+#pragma comment(linker, "/EXPORT:GetFileVersionInfoW=version_orig.GetFileVersionInfoW")
+#pragma comment(linker, "/EXPORT:VerFindFileA=version_orig.VerFindFileA")
+#pragma comment(linker, "/EXPORT:VerFindFileW=version_orig.VerFindFileW")
+#pragma comment(linker, "/EXPORT:VerInstallFileA=version_orig.VerInstallFileA")
+#pragma comment(linker, "/EXPORT:VerInstallFileW=version_orig.VerInstallFileW")
+#pragma comment(linker, "/EXPORT:VerQueryValueA=version_orig.VerQueryValueA")
+#pragma comment(linker, "/EXPORT:VerQueryValueW=version_orig.VerQueryValueW")
