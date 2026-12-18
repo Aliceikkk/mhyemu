@@ -29,11 +29,11 @@
 // ---------------------------------------------------------------------------
 static const char* kMhyDomainSuffixes[] = {
     ".yuanshen.com", ".mihoyo.com", ".hoyoverse.com",
-    ".miyoushe.com", ".mhygames.com", ".hoyolab.com",
 };
 
 static bool IsMhyDomain(const char* node) {
     if (!node) return false;
+    if (_stricmp(node, "autopatchcn.yuanshen.com") == 0) return false;
     size_t nlen = strlen(node);
     for (const char* suffix : kMhyDomainSuffixes) {
         size_t slen = strlen(suffix);

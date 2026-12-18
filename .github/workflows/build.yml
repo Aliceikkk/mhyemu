@@ -1,0 +1,36 @@
+name: Build Windows x64
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Build DLL
+        shell: cmd
+        run: call build.bat
+
+      - name: Prepare artifact
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Path dist | Out-Null
+          Copy-Item -LiteralPath version.dll -Destination dist
+          Copy-Item -LiteralPath minhook/LICENSE.txt -Destination dist/MinHook-LICENSE.txt
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: mhyemu-windows-x64
+          path: dist/
+          if-no-files-found: error

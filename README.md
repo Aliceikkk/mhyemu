@@ -29,4 +29,12 @@
 
 ## 从源码构建
 
-安装 Visual Studio 2022 的「使用 C++ 的桌面开发」工作负载，运行项目目录中的 `build.bat`。脚本将 `version.dll` 和 `version_orig.dll` 复制到项目的上一级目录。
+安装 Visual Studio（2022 或 2026）的「使用 C++ 的桌面开发」工作负载，**并确认同时安装了 Windows SDK**（安装器里「单个组件」→ Windows 11 SDK）。只有 C++ 工具链而缺少 SDK 时，编译会报 `C1083: 无法打开包括文件 windows.h`。
+
+然后在项目目录运行 `build.bat`：
+
+- 自动查找 VS 2026 / 2022（含 Build Tools）的 `vcvars64.bat`；
+- 自动定位 Windows SDK 版本并显式加入 `INCLUDE` / `LIB`；
+- 中间文件输出到 `build\`，产物为项目根目录的 `version.dll`；
+- 若项目上一级目录存在 `YuanShen.exe`，自动复制 `version.dll` 和 `version_orig.dll` 过去，否则跳过并提示。
+

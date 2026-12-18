@@ -41,8 +41,8 @@
 // ---------------------------------------------------------------------------
 // globals
 // ---------------------------------------------------------------------------
-static const SC_HANDLE DUMMY_HANDLE         = (SC_HANDLE)0x0B00B135;
-static const SC_HANDLE MANAGER_DUMMY_HANDLE  = (SC_HANDLE)0xD0D0CACA;
+static const SC_HANDLE DUMMY_HANDLE         = (SC_HANDLE)(ULONG_PTR)0x0B00B135;
+static const SC_HANDLE MANAGER_DUMMY_HANDLE  = (SC_HANDLE)(ULONG_PTR)0xD0D0CACA;
 
 static HANDLE      g_driver_pipe  = INVALID_HANDLE_VALUE;
 static bool        g_service_created = false;
